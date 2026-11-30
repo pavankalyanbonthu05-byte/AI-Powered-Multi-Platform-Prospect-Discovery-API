@@ -15,6 +15,16 @@ app = FastAPI(
 prospect_service = ProspectService()
 
 
+@app.get("/")
+async def root():
+    return {
+        "message": "AI-Powered Multi-Platform Prospect Discovery API is running.",
+        "docs": "/docs",
+        "endpoint": "POST /prospect-discovery",
+        "health": "/health",
+    }
+
+
 @app.get("/health")
 async def health_check():
     return {"status": "ok"}
