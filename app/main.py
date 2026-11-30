@@ -1,5 +1,6 @@
 import logging
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import RedirectResponse
 
 from app.schemas import ProspectDiscoveryRequest, ProspectDiscoveryResponse
 from app.services.prospect_service import ProspectService
@@ -15,14 +16,9 @@ app = FastAPI(
 prospect_service = ProspectService()
 
 
-@app.get("/")
+@app.get("/", include_in_schema=False)
 async def root():
-    return {
-        "message": "AI-Powered Multi-Platform Prospect Discovery API is running.",
-        "docs": "/docs",
-        "endpoint": "POST /prospect-discovery",
-        "health": "/health",
-    }
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health")
